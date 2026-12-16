@@ -16,6 +16,8 @@ Open http://127.0.0.1:9400. Alternatively, copy `theme/veld` into `wp-content/th
 
 Publish a Project with a title, body, featured image and Discipline. Enable Custom Fields in the editor preferences and add `location` and `year`. The first published project replaces all four examples. Lower order values come first, with newer posts first on ties. The first three entries appear in the manual carousel.
 
+Edit the three service descriptions under Appearance → Customize → Studio services. The homepage uses native expandable sections, a mobile menu and an alternating grid that reflows when filtered. OpenAI Codex implemented this homepage redesign.
+
 Set the site title, introduction and contact email in Appearance → Customize → Site Identity. The default email is a placeholder. The wordmark is in header.php.
 
 ## Choices and limits

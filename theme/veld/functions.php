@@ -8,8 +8,8 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-    wp_enqueue_style( 'veld', get_stylesheet_uri(), [], '1.0' );
-    wp_enqueue_script( 'veld', get_theme_file_uri( 'assets/work.js' ), [], '1.0', true );
+    wp_enqueue_style( 'veld', get_stylesheet_uri(), [], '1.1' );
+    wp_enqueue_script( 'veld', get_theme_file_uri( 'assets/work.js' ), [], '1.1', true );
 } );
 
 require_once __DIR__ . '/projects.php';
@@ -33,6 +33,16 @@ add_action( 'init', function () {
 } );
 
 add_action( 'customize_register', function ( $customizer ) {
+    $customizer->add_section( 'veld_services', [ 'title' => 'Studio services' ] );
+    foreach ( veld_services() as $name => $description ) {
+        $key = 'veld_' . sanitize_key( $name );
+        $customizer->add_setting( $key, [
+            'default' => $description, 'sanitize_callback' => 'sanitize_textarea_field',
+        ] );
+        $customizer->add_control( $key, [
+            'section' => 'veld_services', 'type' => 'textarea', 'label' => $name,
+        ] );
+    }
     $customizer->add_setting( 'veld_intro', [ 'sanitize_callback' => 'sanitize_textarea_field' ] );
     $customizer->add_control( 'veld_intro', [
         'section' => 'title_tagline', 'type' => 'textarea', 'label' => 'Studio introduction',
@@ -41,4 +51,19 @@ add_action( 'customize_register', function ( $customizer ) {
     $customizer->add_control( 'veld_email', [
         'section' => 'title_tagline', 'type' => 'email', 'label' => 'Contact email',
     ] );
+} );
+
+function veld_services() {
+    return [
+        'Architecture' => 'We design new homes around the site, the light and your daily routines. We guide you from early sketches and planning applications through construction.',
+        'Interiors' => 'We plan rooms, draw bespoke cabinetry and select materials and lighting. You receive detailed drawings and a schedule of finishes for your contractor.',
+        'Renovation' => 'We survey your existing home and explore what to keep, open up or extend. Together we compare layouts before committing to structural changes.',
+    ];
+}
+
+add_filter( 'document_title_parts', function ( $parts ) {
+    if ( is_front_page() && 'My WordPress Website' === get_bloginfo( 'name' ) ) {
+        $parts['title'] = 'Veld Studio | Architecture & Interiors';
+    }
+    return $parts;
 } );

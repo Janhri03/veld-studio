@@ -7,7 +7,7 @@ if ( isset( $projects[ $visit ]['story'] ) ) {
 }
 $types = array_unique( array_merge( ...array_values( array_column( $projects, 'types' ) ) ) );
 $featured = array_slice( $projects, 0, 3 );
-get_header();
+get_header( null, [ 'overlay' => true ] );
 ?>
 <main id="main">
     <section class="hero" aria-label="Featured projects">
@@ -19,11 +19,12 @@ get_header();
                 <div class="caption">
                     <span class="meta"><?php echo esc_html( implode( '  /  ', array_filter( [ $item['location'], $item['year'] ] ) ) ); ?></span>
                     <h1><?php echo esc_html( $item['title'] ); ?></h1>
+                    <span class="view">View project <span class="out" aria-hidden="true">&rarr;</span></span>
                 </div>
             </a>
         <?php endforeach; ?>
         <div class="controls" hidden>
-            <span class="counter" aria-live="polite"></span>
+            <span class="counter" aria-live="polite" aria-atomic="true"></span>
             <button type="button" aria-label="Previous project">←</button>
             <button type="button" aria-label="Next project">→</button>
         </div>
@@ -49,6 +50,17 @@ get_header();
                     <h3><?php echo esc_html( $item['title'] ); ?> <span class="out" aria-hidden="true">→</span></h3>
                     <small><?php echo esc_html( implode( ' · ', array_filter( [ $item['location'], $item['year'] ] ) ) ); ?></small>
                 </a>
+            <?php endforeach; ?>
+        </div>
+    </section>
+    <section id="services">
+        <h2>Services</h2>
+        <div class="scope">
+            <?php foreach ( veld_services() as $name => $description ) : ?>
+                <details>
+                    <summary><?php echo esc_html( $name ); ?></summary>
+                    <p><?php echo esc_html( get_theme_mod( 'veld_' . sanitize_key( $name ), $description ) ); ?></p>
+                </details>
             <?php endforeach; ?>
         </div>
     </section>
