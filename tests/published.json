@@ -1,0 +1,12 @@
+{
+  "steps": [
+    {
+      "step": "activateTheme",
+      "themeFolderName": "veld"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\n// Only run in a disposable Playground instance.\nrequire '/wordpress/wp-load.php';\n$id = wp_insert_post( [\n    'post_type' => 'veld_project',\n    'post_title' => 'Garden Pavilion',\n    'post_content' => 'A cedar shelter by the water.',\n    'post_status' => 'publish',\n    'meta_input' => [ 'location' => 'Delft', 'year' => '2025' ],\n], true );\nif ( is_wp_error( $id ) ) {\n    throw new Exception( $id->get_error_message() );\n}\nwp_set_object_terms( $id, 'Landscape', 'discipline' );\n"
+    }
+  ]
+}
