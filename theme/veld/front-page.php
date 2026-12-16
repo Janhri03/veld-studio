@@ -7,7 +7,7 @@ if ( isset( $projects[ $visit ]['story'] ) ) {
 }
 $types = array_unique( array_merge( ...array_values( array_column( $projects, 'types' ) ) ) );
 $featured = array_slice( $projects, 0, 3 );
-get_header( null, [ 'overlay' => true ] );
+get_header();
 ?>
 <main id="main">
     <section class="hero" aria-label="Featured projects">
@@ -31,7 +31,7 @@ get_header( null, [ 'overlay' => true ] );
     </section>
     <section id="work">
         <div class="toolbar">
-            <h2>Selected work <sup><?php echo esc_html( sprintf( '(%02d)', count( $projects ) ) ); ?></sup></h2>
+            <h2>Selected work <sup><?php echo esc_html( '(' . count( $projects ) . ')' ); ?></sup></h2>
             <div class="filters" role="group" aria-label="Filter projects" hidden>
                 <button aria-pressed="true" data-type="">All</button>
                 <?php foreach ( $types as $type ) : ?>
@@ -52,6 +52,10 @@ get_header( null, [ 'overlay' => true ] );
                 </a>
             <?php endforeach; ?>
         </div>
+    </section>
+    <section id="about" aria-labelledby="studio">
+        <h2 id="studio">About us</h2>
+        <p><?php echo esc_html( get_theme_mod( 'veld_intro', 'Veld Studio is an architecture and interior design practice based in Eindhoven. We design new homes, renovate existing spaces and create custom interiors, from the first floor plan to the last piece of cabinetry.' ) ); ?></p>
     </section>
     <section id="services">
         <h2>Services</h2>

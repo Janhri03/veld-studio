@@ -3,12 +3,11 @@
     const controls = document.querySelector('.controls');
     if (slides.length > 1) {
         let current = 0;
-        const format = number => String(number).padStart(2, '0');
         function show(index) {
             current = (index + slides.length) % slides.length;
             slides.forEach((slide, i) => { slide.hidden = i !== current; });
             controls.querySelector('.counter').textContent =
-                format(current + 1) + '   /   ' + format(slides.length);
+                (current + 1) + ' / ' + slides.length;
         }
 
         controls.hidden = false;
@@ -37,7 +36,7 @@
             card.hidden = !!type && !JSON.parse(card.dataset.types).includes(type);
             if (!card.hidden) visible++;
         }
-        count.textContent = '(' + String(visible).padStart(2, '0') + ')';
+        count.textContent = '(' + visible + ')';
     });
 })();
 

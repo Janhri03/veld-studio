@@ -8,8 +8,8 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-    wp_enqueue_style( 'veld', get_stylesheet_uri(), [], '1.1' );
-    wp_enqueue_script( 'veld', get_theme_file_uri( 'assets/work.js' ), [], '1.1', true );
+    wp_enqueue_style( 'veld', get_stylesheet_uri(), [], '1.2' );
+    wp_enqueue_script( 'veld', get_theme_file_uri( 'assets/work.js' ), [], '1.2', true );
 } );
 
 require_once __DIR__ . '/projects.php';
@@ -45,7 +45,7 @@ add_action( 'customize_register', function ( $customizer ) {
     }
     $customizer->add_setting( 'veld_intro', [ 'sanitize_callback' => 'sanitize_textarea_field' ] );
     $customizer->add_control( 'veld_intro', [
-        'section' => 'title_tagline', 'type' => 'textarea', 'label' => 'Studio introduction',
+        'section' => 'title_tagline', 'type' => 'textarea', 'label' => 'About Veld Studio',
     ] );
     $customizer->add_setting( 'veld_email', [ 'sanitize_callback' => 'sanitize_email' ] );
     $customizer->add_control( 'veld_email', [
