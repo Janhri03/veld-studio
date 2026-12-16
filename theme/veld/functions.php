@@ -30,3 +30,14 @@ add_action( 'init', function () {
         'rewrite' => false,
     ] );
 } );
+
+add_action( 'customize_register', function ( $customizer ) {
+    $customizer->add_setting( 'veld_intro', [ 'sanitize_callback' => 'sanitize_textarea_field' ] );
+    $customizer->add_control( 'veld_intro', [
+        'section' => 'title_tagline', 'type' => 'textarea', 'label' => 'Studio introduction',
+    ] );
+    $customizer->add_setting( 'veld_email', [ 'sanitize_callback' => 'sanitize_email' ] );
+    $customizer->add_control( 'veld_email', [
+        'section' => 'title_tagline', 'type' => 'email', 'label' => 'Contact email',
+    ] );
+} );
