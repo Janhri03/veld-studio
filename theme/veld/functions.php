@@ -8,8 +8,8 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-    wp_enqueue_style( 'veld', get_stylesheet_uri(), [], '1.2' );
-    wp_enqueue_script( 'veld', get_theme_file_uri( 'assets/work.js' ), [], '1.2', true );
+    wp_enqueue_style( 'veld', get_stylesheet_uri(), [], '1.2.1' );
+    wp_enqueue_script( 'veld', get_theme_file_uri( 'assets/work.js' ), [], '1.2.2', true );
 } );
 
 require_once __DIR__ . '/projects.php';

@@ -1,5 +1,14 @@
 (() => {
     const slides = [...document.querySelectorAll('.slide')];
+    const header = document.querySelector('.mast');
+    if (header && slides.length) {
+        header.classList.add('over-hero');
+        // Browser zoom can leave a fractional pixel after scrolling back to the top.
+        const syncHeader = () => header.classList.toggle('scrolled', window.scrollY > 1);
+        syncHeader();
+        window.addEventListener('scroll', syncHeader, { passive: true });
+        window.addEventListener('pageshow', syncHeader);
+    }
     const controls = document.querySelector('.controls');
     if (slides.length > 1) {
         let current = 0;
