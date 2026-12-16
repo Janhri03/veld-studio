@@ -46,7 +46,7 @@ get_header();
                             <img loading="lazy" src="<?php echo esc_url( $item['image'] ); ?>" alt="<?php echo esc_attr( $item['alt'] ); ?>">
                         <?php endif; ?>
                     </div>
-                    <h3><?php echo esc_html( $item['title'] ); ?> <span aria-hidden="true">↗</span></h3>
+                    <h3><?php echo esc_html( $item['title'] ); ?> <span class="out" aria-hidden="true">→</span></h3>
                     <small><?php echo esc_html( implode( ' · ', array_filter( [ $item['location'], $item['year'] ] ) ) ); ?></small>
                 </a>
             <?php endforeach; ?>
