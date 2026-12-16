@@ -9,6 +9,7 @@ add_action( 'after_setup_theme', function () {
 
 add_action( 'wp_enqueue_scripts', function () {
     wp_enqueue_style( 'veld', get_stylesheet_uri(), [], '1.0' );
+    wp_enqueue_script( 'veld', get_theme_file_uri( 'assets/work.js' ), [], '1.0', true );
 } );
 
 require_once __DIR__ . '/projects.php';
