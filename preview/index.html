@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Veld Studio | Architecture & Interiors</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+    <a class="brand" href="?">
+        <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true">
+            <path fill="currentColor" d="M0 2h8l8 20-4 10zm12 0h8l2 5-4 10zm15 0h9L24 32h-9z"/>
+        </svg>Veld Studio
+    </a>
+    <button type="button" class="menu-toggle" hidden aria-controls="primary" aria-expanded="false">Menu</button>
+    <nav id="primary" aria-label="Primary">
+                    <a href="?#work">Work</a>
+                    <a href="?#about">About</a>
+                    <a href="?#services">Services</a>
+                    <a href="?#contact">Contact</a>
+            </nav>
+</header>
+<main id="main">
+    <section class="hero" aria-label="Featured projects">
+                    <a class="slide" href="?visit=courtyard" >
+                                    <img src="courtyard.webp" alt="A mature tree shades a glazed living room at dusk." fetchpriority="high">
+                                <div class="caption">
+                    <span class="meta">Eindhoven  /  2026</span>
+                    <h1>Courtyard House</h1>
+                    <span class="view">View project <span class="out" aria-hidden="true">&rarr;</span></span>
+                </div>
+            </a>
+                    <a class="slide" href="?visit=line" hidden>
+                                    <img src="line.webp" alt="A black dining table beside a slender steel stair and grey panels." loading="lazy">
+                                <div class="caption">
+                    <span class="meta">Rotterdam  /  2025</span>
+                    <h1>Line Apartment</h1>
+                    <span class="view">View project <span class="out" aria-hidden="true">&rarr;</span></span>
+                </div>
+            </a>
+                    <a class="slide" href="?visit=dune" hidden>
+                                    <img src="dune.webp" alt="Pale masonry and timber volumes facing a small lawn." loading="lazy">
+                                <div class="caption">
+                    <span class="meta">Bergen  /  2024</span>
+                    <h1>Dune Residence</h1>
+                    <span class="view">View project <span class="out" aria-hidden="true">&rarr;</span></span>
+                </div>
+            </a>
+                <div class="controls" hidden>
+            <span class="counter" aria-live="polite" aria-atomic="true"></span>
+            <button type="button" aria-label="Previous project">←</button>
+            <button type="button" aria-label="Next project">→</button>
+        </div>
+    </section>
+    <section id="work">
+        <div class="toolbar">
+            <h2>Selected work <sup>(4)</sup></h2>
+            <div class="filters" role="group" aria-label="Filter projects" hidden>
+                <button aria-pressed="true" data-type="">All</button>
+                                    <button aria-pressed="false" data-type="Architecture">Architecture</button>
+                                    <button aria-pressed="false" data-type="Interiors">Interiors</button>
+                            </div>
+        </div>
+        <div class="grid">
+                            <a class="card" href="?visit=courtyard" data-types="[&quot;Architecture&quot;]">
+                    <div class="photo">
+                                                    <img loading="lazy" src="courtyard.webp" alt="A mature tree shades a glazed living room at dusk.">
+                                            </div>
+                    <h3>Courtyard House <span class="out" aria-hidden="true">→</span></h3>
+                    <small>Eindhoven · 2026</small>
+                </a>
+                            <a class="card" href="?visit=line" data-types="[&quot;Interiors&quot;]">
+                    <div class="photo">
+                                                    <img loading="lazy" src="line.webp" alt="A black dining table beside a slender steel stair and grey panels.">
+                                            </div>
+                    <h3>Line Apartment <span class="out" aria-hidden="true">→</span></h3>
+                    <small>Rotterdam · 2025</small>
+                </a>
+                            <a class="card" href="?visit=dune" data-types="[&quot;Architecture&quot;]">
+                    <div class="photo">
+                                                    <img loading="lazy" src="dune.webp" alt="Pale masonry and timber volumes facing a small lawn.">
+                                            </div>
+                    <h3>Dune Residence <span class="out" aria-hidden="true">→</span></h3>
+                    <small>Bergen · 2024</small>
+                </a>
+                            <a class="card" href="?visit=still" data-types="[&quot;Interiors&quot;]">
+                    <div class="photo">
+                                                    <img loading="lazy" src="still.webp" alt="Morning light across a quiet bedroom with dark window frames.">
+                                            </div>
+                    <h3>Still Room <span class="out" aria-hidden="true">→</span></h3>
+                    <small>Utrecht · 2023</small>
+                </a>
+                    </div>
+    </section>
+    <section id="about" aria-labelledby="studio">
+        <h2 id="studio">About us</h2>
+        <p>Veld Studio is an architecture and interior design practice based in Eindhoven. We design new homes, renovate existing spaces and create custom interiors, from the first floor plan to the last piece of cabinetry.</p>
+    </section>
+    <section id="services">
+        <h2>Services</h2>
+        <div class="scope">
+                            <details>
+                    <summary>Architecture</summary>
+                    <p>We design new homes around the site, the light and your daily routines. We guide you from early sketches and planning applications through construction.</p>
+                </details>
+                            <details>
+                    <summary>Interiors</summary>
+                    <p>We plan rooms, draw bespoke cabinetry and select materials and lighting. You receive detailed drawings and a schedule of finishes for your contractor.</p>
+                </details>
+                            <details>
+                    <summary>Renovation</summary>
+                    <p>We survey your existing home and explore what to keep, open up or extend. Together we compare layouts before committing to structural changes.</p>
+                </details>
+                    </div>
+    </section>
+</main>
+<footer>
+        <div id="contact">
+        <a href="mailto:hello@veld.example">hello@veld.example <span class="out" aria-hidden="true">→</span></a>
+        <a href="#main">Back to top ↑</a>
+    </div>
+</footer><script src="projects.js"></script><script src="work.js"></script><script src="models.js"></script></body></html>
