@@ -26,7 +26,7 @@ The [GitHub history](https://github.com/Janhri03/veld-studio/commits/main/) incl
 
 After we built the site, Codex created two Figma prototypes to document the design. The [low-fidelity wireframes](https://www.figma.com/design/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio?node-id=3-1603) focus on the layout and navigation. The [high-fidelity prototype](https://www.figma.com/proto/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio?page-id=1%3A6&node-id=3-876&starting-point-node-id=3%3A876&scaling=scale-down) adds typography, [project photography](IMAGES.md) and interactive controls.
 
-I tested both prototypes with four people. Time was limited, so I kept the group small. I used their feedback to refine the design. With four participants, I treated the feedback as a starting point for further testing.
+Due to time limitations, I conducted usability tests with four participants across both low- and high-fidelity prototypes. Based on their feedback, I refined the design to improve the overall user experience.
 
 ## Why WordPress
 
