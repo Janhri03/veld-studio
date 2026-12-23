@@ -20,9 +20,13 @@ Codex suggested a fictional architecture studio and a starting layout. I shaped 
 
 I used AI to refine the design and worked with Codex to build the site. I reviewed each version against the reference photos and specified what needed to change. Codex wrote the WordPress theme code (PHP, CSS and JavaScript), the WebGL scenes, the static export and the tests. It also helped with sample copy and documentation.
 
-Codex created the two Figma pages after the site was built to document the layout and interactions. The wireframes show the structure, and the high-fidelity prototype uses the [project photographs](IMAGES.md).
-
 The [GitHub history](https://github.com/Janhri03/veld-studio/commits/main/) includes a consolidated sync of 12 local commits. Those changes appear together on GitHub, so the individual steps are missing from the remote history.
+
+## User testing and design refinements
+
+After we built the site, Codex created two Figma prototypes to document the design. The [low-fidelity wireframes](https://www.figma.com/design/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio?node-id=3-1603) focus on the layout and navigation. The [high-fidelity prototype](https://www.figma.com/proto/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio?page-id=1%3A6&node-id=3-876&starting-point-node-id=3%3A876&scaling=scale-down) adds typography, [project photography](IMAGES.md) and interactive controls.
+
+I tested both prototypes with four people. Time was limited, so I kept the group small. I used their feedback to refine the design. With four participants, I treated the feedback as a starting point for further testing.
 
 ## Why WordPress
 
