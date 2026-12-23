@@ -1,7 +1,7 @@
 /*
 Theme Name: Veld Studio
 Description: A portfolio for a small architecture practice in Eindhoven.
-Version: 1.2.1
+Version: 1.5.6
 Requires PHP: 8.0
 Requires at least: 6.2
 License: GPL-2.0-or-later
@@ -50,7 +50,7 @@ nav a:hover, footer a:hover, .page > a:hover { text-decoration: underline; text-
 .slide, .slide::after { position: absolute; inset: 0 }
 .slide::after { content: ''; background: linear-gradient(180deg,#0d150f99,transparent 32%), linear-gradient(0deg,#10140fd9,transparent 68%) }
 .slide img, .photo img { width: 100%; height: 100%; object-fit: cover }
-.slide img { object-position: 50% 56% }
+.slide img { object-position: 50% 56%; filter: brightness(90%) }
 .caption, .controls { position: absolute; bottom: var(--edge); z-index: 1 }
 .caption { left: var(--edge); max-width: min(72%, 1160px) }
 .meta { display: flex; align-items: center; gap: 13px; font-size: 12px; text-transform: uppercase; letter-spacing: .16em; white-space: pre-wrap }
@@ -80,10 +80,30 @@ footer { background: #343c2d; color: var(--paper); padding-block: 36px }
 #about { display: grid; grid-template-columns: 1fr 2fr; padding: 6vw var(--edge); background: #e6e8df }
 #about p, .story { font-size: clamp(22px,2.4vw,50px); margin: 0; letter-spacing: -.03em; line-height: 1.28 }
 #contact { gap: 18px; flex-wrap: wrap; overflow-wrap: anywhere }
-.page h1 { margin-top: 50px }
+.page { padding-bottom: 0 }
+.project-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; margin: clamp(32px,4vw,70px) 0 }
+.project-heading h1 { font-size: clamp(48px,6.6vw,128px); margin: 0 }
+.facts { display: flex; flex-wrap: wrap; gap: 20px 3vw; margin: 0 0 .4em; overflow-wrap: anywhere }
+.facts:empty { display: none }
+.facts dt { text-transform: uppercase; letter-spacing: .14em; color: #565952; font-size: 11px }
+.facts dd { margin: 8px 0 0 }
 .page img { max-width: 100%; height: auto }
-.page > img { width: 100%; max-height: 80vh; object-fit: cover; margin: 26px 0 }
-.story { max-width: 40em }
+.page > img { display: block; width: 100%; max-height: 80vh; object-fit: cover }
+.project-story { display: grid; grid-template-columns: 1fr 2fr; align-items: start; padding: clamp(42px,7vw,128px) 0 }
+.project-story .meta { font-family: inherit; margin-top: .7em }
+.story { max-width: 40em; min-width: 0; overflow-wrap: anywhere }
+.story > :first-child { margin-top: 0 }
+.story > :last-child { margin-bottom: 0 }
+.story a { text-decoration: underline }
+.next-work { display: flex; align-items: center; gap: 4vw; padding: clamp(28px,4vw,70px) 0; border-top: 1px solid #28292242 }
+.next-work img { width: 22%; aspect-ratio: 1.65; object-fit: cover }
+.next-work h2 { margin-top: .24em }
+.next-arrow { margin-left: auto; font-size: clamp(32px,4vw,74px) }
+.page > .next-work:hover { text-decoration: none }
+@media (prefers-reduced-motion: no-preference) {
+    .next-arrow { transition: transform .25s ease }
+    .next-work:hover .next-arrow { transform: translateX(1vw) }
+}
 [hidden] { display: none !important }
 
 .brand { letter-spacing: -.055em }
@@ -126,6 +146,12 @@ details p { max-width: 56ch; line-height: 1.6; margin: 0 0 26px; color: #454c40 
     .counter { margin-right: auto }
     .controls button { width: 44px; height: 44px }
     #work, footer, .page { padding-block: 42px }
+    .page { padding-bottom: 0 }
+    .page > img { aspect-ratio: 5/4 }
+    .project-story { grid-template-columns: 1fr; gap: 20px }
+    .next-work { display: grid; grid-template-columns: 1fr auto; gap: 20px }
+    .next-work img { grid-column: 1/-1; width: 100%; aspect-ratio: 2.4 }
+    .next-work h2 { font-size: 36px }
     .toolbar { align-items: start; flex-direction: column; gap: 22px }
     .filters { flex-wrap: wrap; justify-content: start }
     .filters button { padding: 10px 15px }
@@ -151,3 +177,37 @@ details p { max-width: 56ch; line-height: 1.6; margin: 0 0 26px; color: #454c40 
     nav { gap: 9px }
 }
 .out { display: inline-block; transform: rotate(-45deg) }
+.model { position: relative; overflow: hidden }
+.model canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.model.rendered:not(.original) img, .model.original canvas { display: none }
+.study { height: clamp(320px, 52vw, 78vh); background: #dcd7ca }
+.study img { width: 100%; height: 100%; object-fit: cover }
+.study button { position: absolute; z-index: 1; bottom: 18px; right: 18px; color: white; border-radius: 30px; border: 1px solid #fff9; padding: 13px 20px; font-size: 14px; background: #161a16dc }
+.study button:hover { background: black }
+.study:is([data-mode="model"],[data-mode="photo"]) :is(.walk,.walk-ui),
+.study[data-mode="overview"] .advance,
+.study:is([data-mode="tour"],[data-mode="overview"]) :is(img,canvas:not(.walk)) { display: none }
+.study[data-mode] { height: clamp(370px, 49vw, 71svh); scroll-margin-top: calc(var(--header-height) + var(--toolbar-height) + 10px) }
+.model canvas.walk { pointer-events: auto; cursor: grab; touch-action: none }
+.model canvas.walk:active { cursor: grabbing }
+.model canvas.walk:focus-visible { outline-offset: -4px }
+.walk-ui { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg,#10100870,transparent 23%) }
+.walk-ui button { pointer-events: auto; background: #171912e8; font-size: 15px; right: auto; bottom: 24px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 14px 24px }
+.walk-ui .reset { top: 16px; right: 16px; bottom: auto; left: auto; transform: none; width: 44px; height: 44px; font-size: 24px; padding: 0 }
+.look { position: absolute; top: 16px; left: 16px; background: #171912b5; border-radius: 30px; color: white; font-size: 13px; padding: 11px 16px }
+.walkbar, .stops, .modes { display: flex; align-items: center; gap: 5px }
+.walkbar { justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #25291c44; flex-wrap: wrap; gap: 14px }
+.walkbar button { padding: 12px 16px; border: 0; font-size: 14px; border-radius: 30px }
+.walkbar button:hover { background: #dedfd6 }
+.walkbar button[aria-pressed=true] { background: var(--ink); color: white }
+.modes { background: #e6e6db; border-radius: 30px; padding: 3px }
+.study[data-mode="photo"] img { display: block }
+@media(max-width:760px) {
+    .walkbar { justify-content: center }
+    .walkbar button { font-size: 13px; padding: 12px 10px }
+    .stops { flex-wrap: wrap; justify-content: center }
+    .study[data-mode] { height: min(105vw,55svh) }
+    .look { left: 10px; top: 10px; font-size: 12px }
+    .walk-ui .reset { top: 10px; right: 10px }
+    .walk-ui button { bottom: 14px }
+}

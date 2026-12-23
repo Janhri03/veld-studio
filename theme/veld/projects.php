@@ -33,3 +33,25 @@ function veld_project( $post ) {
         'alt' => get_post_meta( $image, '_wp_attachment_image_alt', true ),
     ];
 }
+
+// Use the same order as the grid, including when a discipline is selected.
+function veld_browse( $current ) {
+    $type = isset( $_GET['collection'] ) && is_string( $_GET['collection'] )
+        ? sanitize_text_field( wp_unslash( $_GET['collection'] ) ) : '';
+    if ( ! in_array( $type, $current['types'], true ) ) {
+        $type = '';
+    }
+    $items = array_values( array_filter( veld_projects(), static function ( $item ) use ( $type ) {
+        return '' === $type || in_array( $type, $item['types'], true );
+    } ) );
+    $index = array_search( $current['url'], array_column( $items, 'url' ), true );
+    $next = false !== $index && count( $items ) > 1 ? $items[ ( $index + 1 ) % count( $items ) ] : null;
+    $back = home_url( '/#work' );
+    if ( '' !== $type ) {
+        $back = add_query_arg( 'collection', rawurlencode( $type ), $back );
+        if ( $next ) {
+            $next['url'] = add_query_arg( 'collection', rawurlencode( $type ), $next['url'] );
+        }
+    }
+    return [ $type, $back, $next ];
+}

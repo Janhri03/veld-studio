@@ -8,11 +8,19 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-    wp_enqueue_style( 'veld', get_stylesheet_uri(), [], '1.2.1' );
-    wp_enqueue_script( 'veld', get_theme_file_uri( 'assets/work.js' ), [], '1.2.2', true );
+    $version = wp_get_theme()->get( 'Version' );
+    wp_enqueue_style( 'veld', get_stylesheet_uri(), [], $version );
+    wp_enqueue_script( 'veld', get_theme_file_uri( 'assets/work.js' ), [], $version, true );
+    if ( is_front_page() ) {
+        wp_enqueue_script( 'veld-models', get_theme_file_uri( 'assets/models.js' ), [ 'veld' ], $version, true );
+        if ( isset( $_GET['visit'] ) ) {
+            wp_enqueue_script( 'veld-tour', get_theme_file_uri( 'assets/tour.js' ), [ 'veld-models' ], $version, true );
+        }
+    }
 } );
 
 require_once __DIR__ . '/projects.php';
+require_once __DIR__ . '/project-editor.php';
 
 add_action( 'init', function () {
     register_post_type( 'veld_project', [

@@ -14,11 +14,17 @@ Open http://127.0.0.1:9400. Alternatively, copy `theme/veld` into `wp-content/th
 
 ## Edit
 
-Publish a Project with a title, body, featured image and Discipline. Enable Custom Fields in the editor preferences and add `location` and `year`. The first published project replaces all four examples. Lower order values come first, with newer posts first on ties. The first three entries appear in the manual carousel.
+Publish a Project with a title, body, featured image and Discipline. Use the Project details panel to enter Location and Completion year. Leave either field blank to hide it. The first published project replaces all four examples. Lower order values come first, with newer posts first on ties. The first three entries appear in the manual carousel.
 
 Edit the three service descriptions under Appearance → Customize → Studio services. The homepage uses native expandable sections, a mobile menu and an alternating grid that reflows when filtered. OpenAI Codex implemented this homepage redesign.
 
 Set the site title, introduction and contact email in Appearance → Customize → Site Identity. The default email is a placeholder. The wordmark is in header.php.
+
+## Exploring the demo
+
+The homepage shows the original photographs. Filter by discipline, open a project and use Next project to move through that collection. The back link returns to the filtered grid.
+
+The four example pages offer Photo, Model and Tour views on WebGL-capable devices. Drag to look around or focus the tour and use the arrow keys. W and S move between viewpoints. Home resets the camera. The scenes interpret the reference photos and project descriptions. Areas outside the frame are illustrative. Published projects use their own featured images.
 
 ## Choices and limits
 
