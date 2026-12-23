@@ -1,65 +1,248 @@
 # Veld Studio
 
-[Live demo](https://veld-studio.vercel.app/) · [Figma file](https://www.figma.com/design/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio) · [Wireframes](https://www.figma.com/design/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio?node-id=3-1603) · [High-fidelity prototype](https://www.figma.com/proto/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio?page-id=1%3A6&node-id=3-876&starting-point-node-id=3%3A876&scaling=scale-down)
+[Live Website](https://veld-studio.vercel.app/) · [Figma Project](https://www.figma.com/design/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio) · [Low-Fidelity Prototype](https://www.figma.com/design/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio?node-id=3-1603) · [High-Fidelity Prototype](https://www.figma.com/proto/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio?page-id=1%3A6&node-id=3-876&starting-point-node-id=3%3A876&scaling=scale-down)
 
-Veld Studio is a WordPress portfolio for a fictional architecture practice in Eindhoven. I wanted visitors to be able to compare homes at a glance, then step inside one that caught their eye.
+## About the project
 
-Try **Work → Interiors → Still Room**. Use **Next project** to stay within Interiors, or return to the filtered grid. In Figma, **Open 3D tour** opens the live project page. Select **Tour** there to explore the space.
+Veld Studio is a WordPress portfolio website for a fictional architecture and interior design studio based in Eindhoven.
 
-## How the design changed
+My goal was to create a minimalist and visually engaging website where visitors could explore architectural projects, compare different spaces and experience them through interactive 3D environments.
 
-1. **Navigation and contrast.** A solid black bar stood out on white but covered part of the opening photograph. I chose a transparent header over the image that turns black as you scroll. I also darkened the hero images slightly so the white text stays readable.
-2. **Explaining the studio.** The gallery showed what the studio had made, but visitors still had to guess what they could hire it for. I added a short About section and expandable descriptions for architecture, interiors and renovation. I simplified the carousel numbers to 1, 2 and 3.
-3. **Photography and motion.** I tried animated models in the homepage grid, then brought the photographs back. They make it easier to compare projects and keep the homepage light. Subtle scroll transitions introduce the work, and the 3D experience lives on each project page.
-4. **From animation to exploration.** I wanted visitors to choose where to look and move between viewpoints. The first Still Room tour looked like a different room from the model. I asked for the bed, window and garden view to line up with the photograph and for Model and Tour to show the same space.
-5. **Checking each project.** For Dune Residence, I focused on the timber screen and shaded terrace and removed the pool. For Courtyard House, the tree and the two wings define the courtyard. For Line Apartment, the joinery, stair and long table anchor the layout. I used those features to compare each model and tour with its reference.
+I wanted the architecture itself to be the main focus, using large photography, clean typography, generous spacing and subtle animations to create an immersive experience without overwhelming the user.
 
-## My role and AI assistance
+## Design process
 
-Codex suggested a fictional architecture studio and a starting layout. I shaped the final design around how I wanted people to explore the work. I chose to lead with photography, keep the navigation visible on scroll and let visitors step inside each project through an interactive 3D tour.
+The project includes two interactive Figma prototypes.
 
-I used AI to refine the design and worked with Codex to build the site. I reviewed each version against the reference photos and specified what needed to change. I also reviewed the WordPress theme code (PHP, CSS and JavaScript), the WebGL scenes and the static export that Codex produced. Codex wrote the tests and helped with sample copy and documentation.
+- **Low-fidelity prototype** – Focused on information architecture, layout, navigation and user flows.
+- **High-fidelity prototype** – Introduced typography, photography, visual hierarchy, spacing and interactive elements.
 
-The [GitHub history](https://github.com/Janhri03/veld-studio/commits/main/) includes a consolidated sync of 12 local commits. Those changes appear together on GitHub, so the individual steps are missing from the remote history.
+The main design objective was to find a balance between aesthetics, usability and performance while maintaining a consistent visual identity throughout the website.
 
 ## User testing and design refinements
 
-After we built the site, Codex created two Figma prototypes to document the design. The [low-fidelity wireframes](https://www.figma.com/design/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio?node-id=3-1603) focus on the layout and navigation. The [high-fidelity prototype](https://www.figma.com/proto/yeY85Ywo2fjAvP89oPZIjL/Veld-Studio?page-id=1%3A6&node-id=3-876&starting-point-node-id=3%3A876&scaling=scale-down) adds typography, [project photography](IMAGES.md) and interactive controls.
+Due to time limitations, I conducted usability tests with four participants across both low- and high-fidelity prototypes.
 
-Due to time limitations, I conducted usability tests with four participants across both low- and high-fidelity prototypes. Based on their feedback, I refined the design to improve the overall user experience.
+Based on their feedback, I refined the design to improve usability and the overall user experience.
 
-## Why WordPress
+## Design iterations
 
-A studio editor can publish a project, assign a discipline and change the order without editing templates. The theme uses native WordPress fields and a custom project type. The [Vercel demo](https://veld-studio.vercel.app/) serves a static export. Run WordPress locally to try the editor.
+Throughout the project, I continuously reviewed the design and functionality, making several iterations.
 
-## Run locally
+### 1. Navigation and contrast
 
-From the repository root with Node.js 24 and npm, run
+Initially, the navigation bar had a solid black background. Although this provided good contrast, it interrupted the visual experience of the hero section.
 
-```sh
+I decided to make the navigation transparent over the hero image and transition to black when scrolling. I also slightly darkened the hero images to improve text readability.
+
+### 2. About and services section
+
+The initial website focused heavily on showcasing projects, but visitors could not immediately understand what services the studio offered.
+
+I introduced a short About section and expandable service descriptions covering
+
+- Architecture
+- Interior design
+- Renovation
+
+This allowed visitors to understand the studio's offering without adding unnecessary visual clutter.
+
+### 3. Photography and performance
+
+I experimented with animated 3D models directly on the homepage. However, displaying multiple models simultaneously could negatively affect loading times and distract users from the architectural photography.
+
+I decided to return to static photography on the homepage and keep the interactive 3D experiences within individual project pages.
+
+Subtle scroll animations were introduced to maintain a dynamic browsing experience.
+
+### 4. Interactive 3D experiences
+
+The original concept involved cinematic animations showcasing individual projects.
+
+I wanted to give users more control over the experience, so I introduced the idea of an interactive, Street View-inspired navigation system.
+
+Each example project provides three viewing modes.
+
+- **Photo** – Original architectural photography.
+- **Model** – An interactive 3D representation of the project.
+- **Tour** – An immersive experience allowing users to navigate between viewpoints.
+
+### 5. Visual consistency and accuracy
+
+During development, I noticed inconsistencies between the architectural photographs, 3D models and interactive tours.
+
+I reviewed each project individually and requested several refinements.
+
+- **Still Room** – Improved the bedroom layout, window placement and relationship with the garden.
+- **Dune Residence** – Refined the timber façade, architectural proportions and shaded terrace.
+- **Courtyard House** – Improved the relationship between the central tree, courtyard and surrounding architectural structures.
+- **Line Apartment** – Refined the interior layout, staircase, furniture and spatial proportions.
+
+The objective was to maintain visual consistency across all three viewing modes.
+
+## My role and AI assistance
+
+Codex suggested the concept of a fictional architecture studio and a starting layout. I shaped the final design around how I wanted people to explore the work.
+
+I was responsible for the creative direction, design decisions, user testing, visual refinements and overall user experience.
+
+I used AI to refine the design and worked with Codex to build the website. I reviewed each version against the reference photographs and specified what needed to change throughout the development process.
+
+I also reviewed the WordPress theme code (PHP, CSS and JavaScript), the WebGL scenes and the static export that Codex produced.
+
+Codex helped with automated functionality testing, sample content and technical documentation.
+
+The [GitHub history](https://github.com/Janhri03/veld-studio/commits/main/) includes a consolidated sync of 12 local commits. Those changes appear together on GitHub, so the individual steps are missing from the remote history.
+
+## Technologies used
+
+| Technology | Purpose |
+|---|---|
+| Figma | Wireframing and interactive prototyping |
+| WordPress | Content management system |
+| PHP | Custom theme development |
+| HTML5 | Website structure |
+| CSS3 | Styling, responsiveness and transitions |
+| JavaScript | Interactive functionality |
+| WebGL | Interactive 3D environments |
+| Git and GitHub | Version control |
+| Vercel | Static website deployment |
+| OpenAI Codex | AI-assisted development and refinement |
+
+## Why WordPress?
+
+I chose WordPress because it allows the studio to manage its own content without requiring technical knowledge.
+
+The custom theme allows editors to
+
+- Add and manage architectural projects.
+- Upload featured images.
+- Assign project disciplines.
+- Update project locations and completion years.
+- Manage service descriptions.
+- Change the order of displayed projects.
+- Update contact information.
+
+The theme uses native WordPress functionality without requiring additional plugins.
+
+The [Vercel demonstration](https://veld-studio.vercel.app/) serves a static export of the website. The WordPress version can be run locally to explore its content management functionality.
+
+## Main features
+
+- Fully responsive layout.
+- Interactive hero carousel.
+- Adaptive sticky navigation.
+- Project filtering by discipline.
+- Individual project pages.
+- Interactive 3D architectural models.
+- Virtual architectural tours.
+- Scroll-based transitions.
+- Expandable service descriptions.
+- Keyboard navigation for virtual tours.
+- Custom WordPress project management.
+
+## Running the project locally
+
+### Requirements
+
+- Node.js 24
+- npm
+
+Clone the repository and enter the project folder.
+
+```bash
+git clone https://github.com/Janhri03/veld-studio.git
+cd veld-studio
+```
+
+Start the WordPress environment with the following command.
+
+```bash
 npx --yes @wp-playground/cli@3.1.71 server --wp=7.2 --php=8.3 --mount="$PWD/theme/veld:/wordpress/wp-content/themes/veld" --blueprint=blueprint.json
 ```
 
-Open http://127.0.0.1:9400. Alternatively, copy `theme/veld` into `wp-content/themes` and activate Veld Studio. No plugin or build step is required.
+Open [the local website](http://127.0.0.1:9400).
 
-## Edit
+Alternatively, copy `theme/veld` into `wp-content/themes` and activate Veld Studio through the WordPress dashboard.
 
-Publish a Project with a title, body, featured image and Discipline. Use the Project details panel to enter Location and Completion year. Leave either field blank to hide it. The first published project replaces all four examples. Lower order values come first, with newer posts first on ties. The first three entries appear in the manual carousel.
+## Managing content
 
-Edit the three service descriptions under Appearance → Customize → Studio services. The homepage uses native expandable sections, a mobile menu and an alternating grid that reflows when filtered.
+### Projects
 
-Set the site title, introduction and contact email in Appearance → Customize → Site Identity. The default email is a placeholder. The wordmark is in header.php.
+Publish a project with a title, description, featured image and discipline.
 
-## Exploring the demo
+Use the Project Details panel to enter the location and completion year.
 
-The homepage shows the original photographs. Filter by discipline, open a project and use Next project to move through that collection. The back link returns to the filtered grid.
+The first published project replaces the four demonstration projects. Lower order values appear first, with newer posts taking priority when values are equal.
 
-The four example pages offer Photo, Model and Tour views on WebGL-capable devices. Drag to look around or focus the tour and use the arrow keys. W and S move between viewpoints. Home resets the camera. The scenes interpret the reference photos and project descriptions. Areas outside the frame are illustrative. Published projects use their own featured images.
+The first three entries appear in the homepage carousel.
 
-## Choices and limits
+### Services
 
-PHP renders all projects and detail links so the content works without JavaScript. A small script adds filtering and slide controls. The grid loads all projects, which suits a small studio. For a larger archive, use server-side filters and pagination. The project type lives in the theme for a single-install demo. Move it into a plugin before switching themes to retain editor access.
+Navigate to **Appearance → Customize → Studio Services**.
 
-## Tests
+### Website information
 
-With the demo running, install Python Playwright and its Chromium browser, then run `python tests/demo.py`. For the publication check, start a fresh disposable instance using `--blueprint=tests/published.json` in place of the default blueprint. Run `python tests/published.py`. The second blueprint publishes a sample project.
+Navigate to **Appearance → Customize → Site Identity**.
+
+The default contact email is a placeholder for demonstration purposes.
+
+## Exploring the interactive tours
+
+Each demonstration project includes an interactive 3D environment on WebGL-compatible devices.
+
+| Control | Action |
+|---|---|
+| Mouse drag | Look around |
+| Arrow keys | Change viewing direction |
+| W | Move forward |
+| S | Move backwards |
+| Home | Reset camera |
+
+The 3D environments are interpretations of the architectural photographs and project descriptions. Areas outside the original photographs are illustrative.
+
+## Technical decisions and limitations
+
+PHP renders all projects and detail links, allowing the main content to remain accessible without JavaScript.
+
+JavaScript enhances the experience through filtering, carousel controls and interactive functionality.
+
+The current project grid loads all projects simultaneously, which is suitable for a small architecture studio. A larger portfolio would benefit from server-side filtering and pagination.
+
+The custom project type is included within the theme for demonstration purposes. For a production website, it could be moved into a dedicated plugin to maintain content management functionality when changing themes.
+
+## Automated testing
+
+Automated tests were implemented to check
+
+- Responsive layouts across different screen sizes.
+- Homepage carousel functionality.
+- Project filtering.
+- Navigation between projects.
+- Switching between Photo, Model and Tour modes.
+- WordPress project publishing.
+- JavaScript errors.
+
+Install Python Playwright and its Chromium browser, then run
+
+```bash
+python tests/demo.py
+```
+
+For the publication test, start a fresh disposable instance using `--blueprint=tests/published.json` and run
+
+```bash
+python tests/published.py
+```
+
+## Image credits
+
+All photography sources and credits are documented in [IMAGES.md](https://github.com/Janhri03/veld-studio/blob/main/IMAGES.md).
+
+## Author
+
+**Zhan Hristov**  
+ICT & Media Design  
+Fontys University of Applied Sciences
+
+[Portfolio](https://portfolio-zhan-sage.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/zhan-hristov-4282b42b1/) · [GitHub](https://github.com/Janhri03)
