@@ -16,7 +16,9 @@ Try **Work → Interiors → Still Room**. Use **Next project** to stay within I
 
 ## My role and AI assistance
 
-I’m Zhan Hristov. I directed the design iterations, reviewed the working site and chose how visitors would browse and explore each project. OpenAI Codex proposed the fictional studio and initial layout, then implemented my feedback. Codex wrote the WordPress PHP, CSS, JavaScript, WebGL scenes, static export, tests, sample copy and documentation. I’m not claiming any of that code as handwritten.
+Codex suggested a fictional architecture studio and a starting layout. I shaped the final design around how I wanted people to explore the work. I chose to lead with photography, keep the navigation visible on scroll and let visitors step inside each project through an interactive 3D tour.
+
+I used AI to refine the design and worked with Codex to build the site. I reviewed each version against the reference photos and specified what needed to change. Codex wrote the WordPress theme code (PHP, CSS and JavaScript), the WebGL scenes, the static export and the tests. It also helped with sample copy and documentation.
 
 Codex created the two Figma pages after the site was built to document the layout and interactions. The wireframes show the structure, and the high-fidelity prototype uses the [project photographs](IMAGES.md).
 
