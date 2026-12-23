@@ -18,7 +18,7 @@ Try **Work → Interiors → Still Room**. Use **Next project** to stay within I
 
 Codex suggested a fictional architecture studio and a starting layout. I shaped the final design around how I wanted people to explore the work. I chose to lead with photography, keep the navigation visible on scroll and let visitors step inside each project through an interactive 3D tour.
 
-I used AI to refine the design and worked with Codex to build the site. I reviewed each version against the reference photos and specified what needed to change. Codex wrote the WordPress theme code (PHP, CSS and JavaScript), the WebGL scenes, the static export and the tests. It also helped with sample copy and documentation.
+I used AI to refine the design and worked with Codex to build the site. I reviewed each version against the reference photos and specified what needed to change. I also reviewed the WordPress theme code (PHP, CSS and JavaScript), the WebGL scenes and the static export that Codex produced. Codex wrote the tests and helped with sample copy and documentation.
 
 The [GitHub history](https://github.com/Janhri03/veld-studio/commits/main/) includes a consolidated sync of 12 local commits. Those changes appear together on GitHub, so the individual steps are missing from the remote history.
 
